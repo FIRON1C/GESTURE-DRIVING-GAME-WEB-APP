@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Driving Game - Web Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Gesture Driving Game</h1>
+        
+        <!-- Game Area -->
+        <div class="game-wrapper">
+            <div class="game-container">
+                <canvas id="gameCanvas" width="820" height="700"></canvas>
+                
+                <!-- HUD Overlay -->
+                <div id="hud" class="hud">
+                    <div class="hud-item">Speed: <span id="speed">0.00</span></div>
+                    <div class="hud-item">Time: <span id="timer">00:00</span></div>
+                    <div class="hud-item">Dodged: <span id="dodged">0</span></div>
+                    <div class="hud-item" id="laneStatus">Lane: Middle</div>
+                    <div class="hud-item gesture-info">
+                        Gesture: <span id="gesture">NO_HAND</span>
+                    </div>
+                </div>
+                
+                <!-- Start Screen -->
+                <div id="startScreen" class="overlay">
+                    <h2>Gesture Driving Game</h2>
+                    <p class="subtitle">Control with Hand Gestures</p>
+                    <div class="instructions">
+                        <p>✌️ 2 Fingers = Left Lane</p>
+                        <p>🤟 3 Fingers = Middle Lane</p>
+                        <p>🖖 4 Fingers = Right Lane</p>
+                    </div>
+                    <button id="startBtn" class="game-btn">Press SPACE to Start</button>
+                    <p class="hint">Allow camera access when prompted</p>
+                </div>
+                
+                <!-- Game Over Screen -->
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2 class="game-over-title">GAME OVER</h2>
+                    <p class="collision-text">Collision Detected!</p>
+                    <div class="stats">
+                        <p class="stat-item">Time: <span id="finalTime">00:00</span></p>
+                        <p class="stat-item">Vehicles Dodged: <span id="finalDodged">0</span></p>
+                    </div>
+                    <button id="restartBtn" class="game-btn">Press SPACE to Restart</button>
+                    <p class="hint">Press ESC to exit</p>
+                </div>
+            </div>
+            
+            <!-- Camera Feed -->
+            <div class="camera-container">
+                <video id="videoElement" autoplay playsinline></video>
+                <canvas id="cameraCanvas" width="320" height="240"></canvas>
+                <div id="cameraStatus" class="camera-status">Initializing camera...</div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="controls-info">
+            <h3>Keyboard Controls (Fallback)</h3>
+            <p>A/← = Left | D/→ = Right | S/↓ = Brake</p>
+            <p>SPACE = Start/Restart | ESC = Quit</p>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

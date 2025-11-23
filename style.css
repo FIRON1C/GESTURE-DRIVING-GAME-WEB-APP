@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-wrapper {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.game-container {
+    position: relative;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+#gameCanvas {
+    display: block;
+    background: #1e1e28;
+}
+
+/* HUD Styles */
+.hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1.8;
+    backdrop-filter: blur(5px);
+}
+
+.hud-item {
+    color: #e6e6e6;
+    font-weight: bold;
+}
+
+#laneStatus {
+    color: #b4e690;
+    margin-top: 5px;
+}
+
+.gesture-info {
+    color: #90cae6;
+    margin-top: 5px;
+}
+
+#speed {
+    color: #e6e6e6;
+}
+
+#timer {
+    color: #64ff64;
+}
+
+#dodged {
+    color: #ffc864;
+}
+
+/* Overlay Styles */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(100, 200, 255, 0.8);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #c8c8c8;
+    margin-bottom: 30px;
+}
+
+.instructions {
+    margin-bottom: 30px;
+}
+
+.instructions p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    color: #96ffa6;
+}
+
+.game-over-title {
+    color: #ff3232;
+}
+
+.collision-text {
+    font-size: 1.3rem;
+    color: #ffc8c8;
+    margin-bottom: 30px;
+}
+
+.stats {
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.stat-item:first-child {
+    color: #64ff64;
+}
+
+.stat-item:last-child {
+    color: #ffc864;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    font-weight: bold;
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.game-btn:active {
+    transform: translateY(0);
+}
+
+.hint {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #c8c8c8;
+}
+
+/* Camera Feed Styles */
+.camera-container {
+    position: relative;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    width: 320px;
+    height: 240px;
+}
+
+#videoElement {
+    display: none;
+}
+
+#cameraCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.camera-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Controls Info */
+.controls-info {
+    margin-top: 30px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.controls-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.controls-info p {
+    font-size: 1rem;
+    color: #d0d0d0;
+    margin: 5px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .game-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 900px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .hud {
+        font-size: 14px;
+        padding: 10px;
+    }
+    
+    .overlay h2 {
+        font-size: 2.5rem;
+    }
+}
